@@ -11,7 +11,7 @@ button,select,input{font:inherit}button,select,summary{cursor:pointer}button{bac
 footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;display:flex;gap:16px;align-items:center;color:#5b6471;font-size:13px}footer strong{font-size:20px;color:var(--ink)}footer button{margin-left:auto}dialog{max-width:min(470px,90vw);border:0;border-radius:8px;padding:24px;color:var(--ink)}dialog::backdrop{background:#14203499}dialog a{margin:4px}.close{float:right;font-size:23px}
 @media(max-width:900px){.layout{gap:16px;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}.hero{min-height:215px}.race-main{gap:10px;grid-template-columns:80px 37px minmax(0,1fr);padding:13px}.panel{padding:15px}.hero-copy{max-width:60%}}
 @media(max-width:700px){.wrap{width:92%}.mast{height:57px;gap:18px}.brand{font-size:26px}.mast nav{margin-left:auto;gap:14px}.mast nav button{font-size:14px}.season{display:none}.hero{min-height:225px;margin:14px 0 22px}.hero-copy{padding:22px 12px;max-width:63%}.hero h1{font-size:clamp(43px,10vw,70px);white-space:normal}.hero h1 em{display:block}.eyebrow{font-size:10px;letter-spacing:.07em}.eyebrow i{width:15px}.hero-photo{inset:0 0 0 43%;background-position:66% 45%}.hero:before{right:44%;left:41%}.hero p{max-width:15ch;font-size:14px;line-height:1.35}.hero-copy strong{font-size:17px;margin-top:8px}.caption{font-size:10px;right:5px;bottom:5px}.layout{display:flex;flex-direction:column}.section-head h2{font-size:25px}.panel h2{font-size:20px}.filterbar{gap:8px}.sports{gap:4px}.sports button{height:36px;min-width:36px;padding:2px}.sports .sport-icon{width:30px;height:30px}.korea-filter{font-size:13px}.race-main{grid-template-columns:65px 33px minmax(0,1fr);gap:8px}.race-main .sport-icon{width:32px;height:32px}.date-rail b{font-size:24px}.date-rail b.cross{font-size:15px}.race-title{font-size:17px}.race-copy small{font-size:13px}.recap small{font-size:13px}footer{flex-wrap:wrap;gap:8px}footer span{order:3;flex-basis:100%}}
-.hero-photo.figure-photo{background-color:#183452;background-size:auto 100%;background-repeat:no-repeat;background-position:70% center}
+.hero-photo.figure-photo{background-size:cover;background-position:58% 40%}
 .mast nav>a{display:flex;align-items:center;padding-top:2px;font-size:15px;font-weight:700;color:#616874}
 .score{padding-inline-start:20px}.score li+li{margin-top:4px}
 .replays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--line)}
@@ -20,6 +20,10 @@ footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;
 .news{margin:32px 0;scroll-margin-top:12px}.news #news-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:15px}
 .news-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:7px}
 .news-card .sport-icon{background:var(--wash);border-radius:5px}.news-card small{color:#5f6874;font-size:13px}.news-link{display:block;font-weight:750}.news-link:hover{text-decoration:underline}
-@media(max-width:700px){.mast{gap:8px}.mast nav{gap:10px}.mast nav>a{font-size:13px}.brand{font-size:23px}.hero-photo.figure-photo{background-position:right center}}
+@media(max-width:700px){.mast{gap:8px}.mast nav{gap:10px}.mast nav>a{font-size:13px}.brand{font-size:23px}.hero-photo.figure-photo{background-position:58% 45%}}
 
 .details-body p{white-space:pre-line}
+.news-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+#news-status{font-size:14px;color:#515d70}
+.news-more{display:block;margin:16px auto 0;color:var(--blue);font-weight:750;border:1px solid var(--line);border-radius:5px;padding:8px 18px;background:white}
+.news-more[hidden]{display:none}

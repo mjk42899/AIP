@@ -13,7 +13,7 @@ const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 let view='week', week=monday(today), selected=today, month=monthOf(add(week,5)), sport='전체';
 const archivePhotos = {
   '쇼트트랙':['track.jpg','소치 2014 · 쇼트트랙 여자 1,500m','Korea_Shim_Sukhee_Sochi_ST1500m_01.jpg'],
-  '피겨스케이팅':['young-you.jpg','몬트리올 2024 · 유영 프리스케이팅','Young_You_2024_Worlds_Free_Skate_0.jpg'],
+  '피겨스케이팅':['figure-lausanne.jpg','로잔 2020 · 유영 쇼트프로그램',"2020-01-11_Women%27s_Single_Figure_Skating_Short_Program_(2020_Winter_Youth_Olympics)_by_Sandro_Halank%E2%80%93723.jpg"],
   '스켈레톤':['skeleton.jpg','평창 2018 · 남자 스켈레톤','Yun_Sungbin_Mens_Skeleton_02.jpg']
 };
 function button(label, action) {
@@ -155,10 +155,5 @@ byId('more').onclick=()=>{sport='전체';setView('results');byId('title').scroll
 byId('scope').onchange=e=>setView(e.target.value);byId('korea').onchange=render;
 for(const [id,n] of [['prev',-7],['next',7]])byId(id).onclick=()=>{week=add(week,n);selected=week;month=monthOf(add(week,5));render()};
 for(const [id,n] of [['pm',-1],['nm',1]])byId(id).onclick=()=>{const d=date(month);d.setUTCMonth(d.getUTCMonth()+n);month=d.toISOString().slice(0,10);calendar()};
-byId('credit').onclick=()=>{byId('inside').innerHTML='<h2>사진 출처</h2><p>쇼트트랙·스켈레톤 사진은 코리아넷 / 해외문화홍보원 · 대한체육회. 유영 사진은 FloweringDagwood (CC BY 3.0), 크기를 조정했습니다.</p>'+Object.values(archivePhotos).map(p=>external('https://commons.wikimedia.org/wiki/File:'+p[2],p[1],'action')).join(' ')+external('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0','action')+external('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0','action');byId('detail').showModal()};
-byId('news-list').innerHTML = window.winterNews.map(article =>
-  '<article class="news-card">'+sportIcon(article.sport)+'<div>'+
-  '<small>'+esc(article.publisher)+' · '+esc(article.date)+'</small>'+
-  external(article.url,esc(article.title),'news-link')+'</div></article>'
-).join('');
+byId('credit').onclick=()=>{byId('inside').innerHTML='<h2>사진 출처</h2><p>쇼트트랙·스켈레톤 사진은 코리아넷 / 해외문화홍보원 · 대한체육회. 유영 사진은 Sandro Halank / Wikimedia Commons (CC BY-SA 4.0), 화면에 맞춰 크기와 구도를 조정했습니다.</p>'+Object.values(archivePhotos).map(p=>external('https://commons.wikimedia.org/wiki/File:'+p[2],p[1],'action')).join(' ')+external('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0','action')+external('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0','action');byId('detail').showModal()};
 document.querySelector('.close').onclick=()=>byId('detail').close();render();
