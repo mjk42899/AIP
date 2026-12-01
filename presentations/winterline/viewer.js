@@ -8,7 +8,7 @@ const cache = new Map();
 async function loadFrames(index) {
   if (!cache.has(index)) {
     const {source, sizes} = slides[index];
-    const pending = fetch(source).then(async response => {
+    const pending = fetch(source+'?v=uhd').then(async response => {
       if (!response.ok) throw Error('슬라이드를 불러오지 못했습니다.');
       const data = await response.arrayBuffer();
       if (sizes.reduce((sum, size) => sum + size, 0) !== data.byteLength) {
@@ -99,20 +99,36 @@ addEventListener('keydown',event=>{
   const commands={ArrowRight:forward,PageDown:forward,' ':forward,ArrowLeft:back,PageUp:back,Home:()=>go(0),End:()=>go(slides.length-1)};
   if (commands[event.key]) {event.preventDefault();commands[event.key]();}
 });
-if (document.fullscreenEnabled) {
-  full.hidden = false;
-  full.addEventListener('click',async ()=>{
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.querySelector('.deck').requestFullscreen();
-    } catch {}
-  });
-  document.addEventListener('fullscreenchange',()=>{
-    full.textContent = document.fullscreenElement ? '전체 화면 닫기' : '전체 화면';
-  });
+function setTheater(active) {
+  stage.classList.toggle('theater',active);
+  document.body.classList.toggle('theater-open',active);
+  full.setAttribute('aria-pressed',String(active || document.fullscreenElement === stage));
+  if (active) stage.focus();
 }
 
-fetch('deck.json').then(response=>{
+full.addEventListener('click',async ()=>{
+  if (document.fullscreenEnabled && stage.requestFullscreen) {
+    try {
+      await stage.requestFullscreen();
+      return;
+    } catch {}
+  }
+  setTheater(true);
+});
+
+document.addEventListener('fullscreenchange',()=>{
+  const active = document.fullscreenElement === stage;
+  full.setAttribute('aria-pressed',String(active));
+  if (active) stage.focus();
+});
+addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && stage.classList.contains('theater')) {
+    setTheater(false);
+    full.focus();
+  }
+});
+
+fetch('deck.json?v=uhd').then(response=>{
   if (!response.ok) throw Error();
   return response.json();
 }).then(data=>{
