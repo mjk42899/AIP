@@ -24,7 +24,7 @@ async function reloadNews() {
   if (refreshingNews) return;
   refreshingNews = true;
   try {
-    const response = await fetch('/api/news',{cache:'no-store'});
+    const response = await fetch('./news-snapshot.json',{cache:'no-store'});
     if (!response.ok) throw Error('News API unavailable');
     const feed = await response.json();
     if (feed.articles.length) loadedNews = feed.articles;

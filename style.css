@@ -22,7 +22,25 @@ footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;
 .news-card .sport-icon{background:var(--wash);border-radius:5px}.news-card small{color:#5f6874;font-size:13px}.news-link{display:block;font-weight:750}.news-link:hover{text-decoration:underline}
 @media(max-width:700px){.mast{gap:8px}.mast nav{gap:10px}.mast nav>a{font-size:13px}.brand{font-size:23px}.hero-photo.figure-photo{background-position:58% 45%}}
 
-.details-body p{white-space:pre-line}
+.details-body{padding:0 clamp(12px,3vw,18px) 4px}
+.detail-section{padding:12px 0;border-top:1px solid #e1e7ed}
+.detail-section h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#182345;font-size:15px;font-weight:800}
+.detail-section p{margin:0;font-size:1rem;color:#364459}
+.entry-groups{display:grid;gap:5px;margin:0}
+.entry-groups div{display:grid;grid-template-columns:minmax(48px,max-content) 1fr;gap:8px;align-items:baseline}
+.entry-groups dt{color:#183d73;font-size:.875rem;font-weight:760}
+.entry-groups dd{margin:0;font-size:1rem}
+.entry-groups+p,.detail-section .session-note{margin-top:8px;color:#535e6f;font-size:.875rem}
+.time-zone{border-radius:4px;padding:2px 6px;background:#eaf0ff;color:#204487;font-size:.8125rem;font-weight:700}
+.session-table{width:100%;border-collapse:collapse;text-align:left;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.session-table th,.session-table td{padding:6px clamp(5px,1.5vw,10px);vertical-align:top}
+.session-table thead th{background:#eaf0f6;color:#374863;font-size:.8125rem}
+.session-table tbody tr+tr{border-top:1px solid #e9edf1}
+.session-table td:nth-child(-n+2){white-space:nowrap;font-weight:700;color:#253654}
+.session-table td:nth-child(2) span{font-size:.8125rem;font-weight:500;color:#535e6f}
+.detail-links{gap:6px}
+.detail-links .action{padding:6px 10px;border:1px solid #cad7ef;border-radius:5px;background:white}
+.race summary{min-height:42px}
 .news-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
 #news-status{font-size:14px;color:#515d70}
 .news-more{display:block;margin:16px auto 0;color:var(--blue);font-weight:750;border:1px solid var(--line);border-radius:5px;padding:8px 18px;background:white}

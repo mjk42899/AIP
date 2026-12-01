@@ -35,12 +35,15 @@ window.figureEvents = (() => {
   return [...grandPrix, ...challengers,
     event("자그레브 골든 스핀","챌린저 시리즈","2026-12-02","2026-12-05","크로아티아 자그레브",zagreb,{
       entry:"11월 28일 공개 명단에 한국 선수 없음",entryStatus:"none", entrySource:zagreb,
-      times:"한국시간 12월 4일(금) 21:00 여자 쇼트 · 12월 5일(토) 21:00 여자 프리 (분 단위)"
+      sessions: [["2026-12-04", "21:00", "여자 쇼트"], ["2026-12-05", "21:00", "여자 프리"]],
+      sessionNote: "시작 시각은 분 단위."
     }),
     event("아이스 클래식","국제 B급 대회","2026-12-02","2026-12-06","헝가리 부다페스트","https://hunskate.hu/wp-content/uploads/2026/10/INTL_Announcement_IceClassic_2026_final_1008.pdf"),
     event("회장배 랭킹대회","국내 랭킹대회","2026-12-03","2026-12-06","대한민국 서울 · 목동아이스링크",ranking,{
-      entry:"여자 시니어 신지아·유영·이해인, 남자 시니어 서민규·김현겸 등",entryStatus:"confirmed",entrySource:ranking,
-      times:"한국시간 12월 5일(토) 쇼트 남자 12:56 · 여자 14:16 / 12월 6일(일) 프리 남자 12:36 · 여자 14:19 (시니어 첫 그룹 경기 시작)"
+      entryGroups: [["여자 시니어", "신지아 · 유영 · 이해인"], ["남자 시니어", "서민규 · 김현겸 등"]],
+      entryStatus:"confirmed",entrySource:ranking,
+      sessions: [["2026-12-05", "12:56", "남자 쇼트"], ["2026-12-05", "14:16", "여자 쇼트"], ["2026-12-06", "12:36", "남자 프리"], ["2026-12-06", "14:19", "여자 프리"]],
+      sessionNote: "시니어 첫 그룹 시작 시각."
     }),
     event("에듀스포트 트로피","국제 B급 대회","2026-12-07","2026-12-13","루마니아 부쿠레슈티",detail("edusport-throphy-2026")),
     event("그랑프리 파이널","그랑프리 파이널","2026-12-10","2026-12-12","중국 충칭",detail("isu-grand-prix-final-2026"),{

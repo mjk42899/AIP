@@ -113,7 +113,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200924",
     "entry": "",
     "result": "",
-    "times": "12/3 03:00 남자 개인, 여자 개인 · 12/4 03:00 남자 개인, 여자 개인",
+    "sessions": [["2026-12-03", "03:00", "남자 개인 · 여자 개인"], ["2026-12-04", "03:00", "남자 개인 · 여자 개인"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200924"
   },
   {
@@ -126,7 +126,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200923",
     "entry": "",
     "result": "",
-    "times": "12/3 07:00 남자 2인승, 여자 모노봅 · 12/4 07:00 남자 2인승, 여자 모노봅 · 12/6 03:00 남자 4인승, 여자 2인승 · 12/7 03:00 남자 4인승, 여자 2인승",
+    "sessions": [["2026-12-03", "07:00", "남자 2인승 · 여자 모노봅"], ["2026-12-04", "07:00", "남자 2인승 · 여자 모노봅"], ["2026-12-06", "03:00", "남자 4인승 · 여자 2인승"], ["2026-12-07", "03:00", "남자 4인승 · 여자 2인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200923"
   },
   {
@@ -141,7 +141,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/5 17:30 남자 2인승 · 12/5 21:30 여자 모노봅 · 12/6 18:00 여자 2인승 · 12/6 22:00 남자 4인승",
+    "sessions": [["2026-12-05", "17:30", "남자 2인승"], ["2026-12-05", "21:30", "여자 모노봅"], ["2026-12-06", "18:00", "여자 2인승"], ["2026-12-06", "22:00", "남자 4인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200912"
   },
   {
@@ -156,7 +156,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/4 17:00 남자 개인 · 12/4 21:00 여자 개인 · 12/5 01:00 혼성 단체",
+    "sessions": [["2026-12-04", "17:00", "남자 개인"], ["2026-12-04", "21:00", "여자 개인"], ["2026-12-05", "01:00", "혼성 단체"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200912"
   },
   {
@@ -169,7 +169,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200939",
     "entry": "",
     "result": "",
-    "times": "12/10 17:00 남자 2인승, 여자 모노봅 · 12/11 17:00 남자 4인승, 여자 2인승",
+    "sessions": [["2026-12-10", "17:00", "남자 2인승 · 여자 모노봅"], ["2026-12-11", "17:00", "남자 4인승 · 여자 2인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200939"
   },
   {
@@ -182,7 +182,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200932",
     "entry": "",
     "result": "",
-    "times": "12/11 17:00 남자 개인 · 12/11 21:00 여자 개인",
+    "sessions": [["2026-12-11", "17:00", "남자 개인"], ["2026-12-11", "21:00", "여자 개인"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200932"
   },
   {
@@ -197,7 +197,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/12 19:00 여자 모노봅 · 12/12 23:00 남자 4인승 · 12/13 17:00 여자 2인승 · 12/13 21:00 남자 4인승",
+    "sessions": [["2026-12-12", "19:00", "여자 모노봅"], ["2026-12-12", "23:00", "남자 4인승"], ["2026-12-13", "17:00", "여자 2인승"], ["2026-12-13", "21:00", "남자 4인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200913"
   },
   {
@@ -212,7 +212,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/11 17:30 남자 개인 · 12/11 21:30 여자 개인 · 12/12 01:30 혼성 단체",
+    "sessions": [["2026-12-11", "17:30", "남자 개인"], ["2026-12-11", "21:30", "여자 개인"], ["2026-12-12", "01:30", "혼성 단체"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200913"
   },
   {
@@ -225,7 +225,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200940",
     "entry": "",
     "result": "",
-    "times": "12/19 18:00 남자 2인승, 여자 모노봅 · 12/20 18:00 남자 4인승, 여자 2인승",
+    "sessions": [["2026-12-19", "18:00", "남자 2인승 · 여자 모노봅"], ["2026-12-20", "18:00", "남자 4인승 · 여자 2인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200940"
   },
   {
@@ -240,7 +240,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/18 21:30 여자 모노봅 · 12/19 21:30 남자 2인승 · 12/20 17:45 여자 2인승 · 12/20 21:30 남자 4인승",
+    "sessions": [["2026-12-18", "21:30", "여자 모노봅"], ["2026-12-19", "21:30", "남자 2인승"], ["2026-12-20", "17:45", "여자 2인승"], ["2026-12-20", "21:30", "남자 4인승"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200914"
   },
   {
@@ -255,7 +255,7 @@ window.sledEvents = [
     "result": "",
     "entryStatus": "대표팀 참가 예정",
     "entrySource": "https://www.yna.co.kr/view/AKR20261126125600007",
-    "times": "12/19 01:00 여자 개인 · 12/19 18:00 남자 개인 · 12/20 01:00 혼성 단체",
+    "sessions": [["2026-12-19", "01:00", "여자 개인"], ["2026-12-19", "18:00", "남자 개인"], ["2026-12-20", "01:00", "혼성 단체"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200914"
   },
   {
@@ -268,7 +268,7 @@ window.sledEvents = [
     "source": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200933",
     "entry": "",
     "result": "",
-    "times": "12/19 17:00 남자 개인 · 12/19 22:00 여자 개인",
+    "sessions": [["2026-12-19", "17:00", "남자 개인"], ["2026-12-19", "22:00", "여자 개인"]],
     "eventUrl": "https://www.ibsf.org/en/races-and-results?tx_fmresults_list%5Bevent_id%5D=200933"
   },
   {
