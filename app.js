@@ -159,7 +159,11 @@ function calendar() {
     row.append(...bands);grid.append(row);
   }
 }
-function setView(v){view=v;byId('scope').value=v==='results'?'all':v;render()}
+function setView(nextView) {
+  view = nextView;
+  if (view !== 'news') byId('scope').value = view === 'results' ? 'all' : view;
+  render();
+}
 function pickSport(name) {
   sport=name;
   if(name==='루지' && (view==='week'||view==='weekend') && !events.some(e=>matches(e)&&watchable(e,week,add(week,6)))) {
@@ -169,6 +173,18 @@ function pickSport(name) {
   render();
 }
 function render(){
+  const activeView = view === 'news' || view === 'results' ? view : 'week';
+  const showNews = activeView === 'news';
+  byId('news-panel').hidden = !showNews;
+  byId('sports-hero').hidden = showNews;
+  byId('sports-panel').hidden = showNews;
+  document.querySelectorAll('nav button[data-view]').forEach(button => {
+    const active = button.dataset.view === activeView;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  if (showNews) return;
+
   const photo=archivePhotos[sport==='전체'?'쇼트트랙':sport];
   const heroPhoto = document.querySelector('.hero-photo');
   heroPhoto.classList.toggle('figure-photo',sport==='피겨스케이팅');
@@ -177,7 +193,6 @@ function render(){
   const weekly=view==='week'||view==='weekend', start=view==='weekend'?add(week,5):week,end=add(week,6),results=view==='results';
   byId('herodate').textContent=shortDate(monday(today))+' — '+shortDate(add(monday(today),6));
   byId('title').textContent=results?'경기 결과':'경기 일정';byId('scope').hidden=results;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(b.dataset.view==='results')===results));
   byId('sports').replaceChildren(...['전체',...Object.keys(sports)].map(s=>{
     const b=button(s,()=>pickSport(s));b.className=s===sport?'selected':'';b.setAttribute('aria-pressed',s===sport);
     b.setAttribute('aria-label',s);b.title=s;if(s!=='전체')b.innerHTML=sportIcon(s);return b;
@@ -195,10 +210,22 @@ function render(){
 const latest=events.filter(e=>e.result).sort((a,b)=>b.end.localeCompare(a.end));
 const featured=latest.filter((e,i)=>latest.findIndex(x=>x.sport===e.sport)===i).slice(0,3);
 byId('podium').innerHTML=featured.map(e=>'<article class="recap">'+external(resultUrl(e),sportIcon(e.sport)+'<small class="recap-title">'+eventTitle(e)+' · '+shortDate(e.end)+'</small><i aria-hidden="true">↗</i>'+resultItems(e),'recap-link')+replayList(e)+'</article>').join('');
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{sport='전체';byId('korea').checked=false;setView(b.dataset.view)});
+document.querySelectorAll('nav button[data-view]').forEach(button => {
+  button.onclick = () => {
+    if (button.dataset.view !== 'news') {
+      sport = '전체';
+      byId('korea').checked = false;
+    }
+    const hash = button.dataset.view === 'news' ? '#news' : '';
+    if (location.hash !== hash) history.replaceState(history.state, '', location.pathname + location.search + hash);
+    setView(button.dataset.view);
+    window.scrollTo(0, 0);
+  };
+});
 byId('more').onclick=()=>{sport='전체';setView('results');byId('title').scrollIntoView()};
 byId('scope').onchange=e=>setView(e.target.value);byId('korea').onchange=render;
 for(const [id,n] of [['prev',-7],['next',7]])byId(id).onclick=()=>{week=add(week,n);selected=week;month=monthOf(add(week,5));render()};
 for(const [id,n] of [['pm',-1],['nm',1]])byId(id).onclick=()=>{const d=date(month);d.setUTCMonth(d.getUTCMonth()+n);month=d.toISOString().slice(0,10);calendar()};
 byId('credit').onclick=()=>{byId('inside').innerHTML='<h2>사진 출처</h2><p>쇼트트랙·스켈레톤 사진은 코리아넷 / 해외문화홍보원 · 대한체육회. 유영 사진은 Sandro Halank / Wikimedia Commons (CC BY-SA 4.0), 스피드스케이팅은 Sasha Krotov (CC BY 3.0), 봅슬레이는 Sander van Ginkel (CC BY-SA 3.0), 루지는 Kevin Pedraja (CC BY 2.0) 사진입니다. 화면에 맞춰 크기와 구도를 조정했습니다.</p>'+Object.values(archivePhotos).map(p=>external('https://commons.wikimedia.org/wiki/File:'+p[2],p[1],'action')).join(' ')+external('https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 2.0','action')+external('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0','action')+external('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0','action')+external('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0','action')+external('https://creativecommons.org/licenses/by/2.0/','CC BY 2.0','action');byId('detail').showModal()};
-document.querySelector('.close').onclick=()=>byId('detail').close();render();
+document.querySelector('.close').onclick=()=>byId('detail').close();
+setView(location.hash === '#news' ? 'news' : view);
