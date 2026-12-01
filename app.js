@@ -189,7 +189,7 @@ function render(){
 }
 const latest=events.filter(e=>e.result).sort((a,b)=>b.end.localeCompare(a.end));
 const featured=latest.filter((e,i)=>latest.findIndex(x=>x.sport===e.sport)===i).slice(0,3);
-byId('podium').innerHTML=featured.map(e=>'<article class="recap">'+external(resultUrl(e),sportIcon(e.sport)+'<span><small>'+eventTitle(e)+' · '+shortDate(e.end)+'</small>'+resultItems(e)+'</span><i aria-hidden="true">↗</i>','recap-link')+replayList(e)+'</article>').join('');
+byId('podium').innerHTML=featured.map(e=>'<article class="recap">'+external(resultUrl(e),sportIcon(e.sport)+'<small class="recap-title">'+eventTitle(e)+' · '+shortDate(e.end)+'</small><i aria-hidden="true">↗</i>'+resultItems(e),'recap-link')+replayList(e)+'</article>').join('');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{sport='전체';byId('korea').checked=false;setView(b.dataset.view)});
 byId('more').onclick=()=>{sport='전체';setView('results');byId('title').scrollIntoView()};
 byId('scope').onchange=e=>setView(e.target.value);byId('korea').onchange=render;
