@@ -61,9 +61,14 @@ function resultItems(e) {
   const rows = items.map(item => {
     const [heading, ...details] = item.split(' · ');
     const values = details.length ? details : [heading];
-    const cells = values.flatMap(value => value.split(/, (?=[가-힣]{2,4} (?:\d+위|실격))/)).map(value => {
+    const cells = values.flatMap(value => value.split(/, (?=(?:[가-힣]{2,4}|[A-Z]+ [A-Za-z]+) (?:\d+위|실격))/)).map(value => {
       const parts = value.split(/(\d+위|금메달|은메달|동메달|실격)/g);
-      return '<span class="finish">'+parts.map((part,i)=>i%2 ? '<strong>'+esc(part)+'</strong>' : esc(part)).join('')+'</span>';
+      const compactRank = /^(?:[가-힣]{2,4}(?:·[가-힣]{2,4})?|[A-Z]+ [A-Za-z]+) $/.test(parts[0]) && parts.length > 1;
+      const formatted = parts.map((part,i)=>i%2 ? '<strong>'+esc(part)+'</strong>' : esc(part));
+      if (compactRank) {
+        formatted.splice(0,2,'<span class="finish-pair">'+formatted.slice(0,2).join('')+'</span>');
+      }
+      return '<span class="finish">'+formatted.join('')+'</span>';
     }).join('');
     return '<span class="finish-row">'+(details.length ? '<b class="finish-label">'+esc(heading)+'</b>' : '')+'<span class="finish-values">'+cells+'</span></span>';
   });

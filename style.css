@@ -57,3 +57,5 @@ footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;
 @media(min-width:760px){.race .finish-row:has(.finish-label){display:grid;grid-template-columns:minmax(95px,28%) 1fr;gap:10px}}
 
 .figure-series{display:inline-block;margin-inline-start:.45em;padding:.08em .5em;border-radius:4px;background:#edf0f7;color:#41506a;font-size:.78rem;font-weight:650;letter-spacing:0;line-height:1.55;vertical-align:middle;white-space:nowrap}
+
+.finish-pair{display:inline-block;white-space:nowrap}
