@@ -90,9 +90,17 @@ function raceDetails(e, official) {
     (e.sessionNote ? '<p class="session-note">'+esc(e.sessionNote)+'</p>' : '')+'</div>'+
     '<div class="detail-section"><h3>공식 자료</h3><div class="actions detail-links">'+links+'</div></div>';
 }
+function eventTitle(e) {
+  const name = esc(e.name);
+  if (e.sport !== '피겨스케이팅') return name;
+  let label = '그 외 대회';
+  if (e.series.includes('그랑프리')) label = '그랑프리 시리즈';
+  if (e.series === '챌린저 시리즈') label = e.series;
+  return name+'<span class="figure-series">'+label+'</span>';
+}
 function raceCard(e,resultView) {
   const card=document.createElement('article'); card.className=resultView?'race result-card':'race';
-  const identity=esc(e.name)+'<span class="external-mark" aria-hidden="true">↗</span>';
+  const identity=eventTitle(e)+'<span class="external-mark" aria-hidden="true">↗</span>';
   const heading=external(resultView?resultUrl(e):eventUrl(e),identity,'race-title');
   const copy=resultView?resultItems(e):'';
   const official=external(resultView?resultUrl(e):eventUrl(e),resultView?'공식 경기 결과':'공식 대회 보기','action');
@@ -181,7 +189,7 @@ function render(){
 }
 const latest=events.filter(e=>e.result).sort((a,b)=>b.end.localeCompare(a.end));
 const featured=latest.filter((e,i)=>latest.findIndex(x=>x.sport===e.sport)===i).slice(0,3);
-byId('podium').innerHTML=featured.map(e=>'<article class="recap">'+external(resultUrl(e),sportIcon(e.sport)+'<span><small>'+esc(e.name)+' · '+shortDate(e.end)+'</small>'+resultItems(e)+'</span><i aria-hidden="true">↗</i>','recap-link')+replayList(e)+'</article>').join('');
+byId('podium').innerHTML=featured.map(e=>'<article class="recap">'+external(resultUrl(e),sportIcon(e.sport)+'<span><small>'+eventTitle(e)+' · '+shortDate(e.end)+'</small>'+resultItems(e)+'</span><i aria-hidden="true">↗</i>','recap-link')+replayList(e)+'</article>').join('');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{sport='전체';byId('korea').checked=false;setView(b.dataset.view)});
 byId('more').onclick=()=>{sport='전체';setView('results');byId('title').scrollIntoView()};
 byId('scope').onchange=e=>setView(e.target.value);byId('korea').onchange=render;
