@@ -45,3 +45,10 @@ footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;
 #news-status{font-size:14px;color:#515d70}
 .news-more{display:block;margin:16px auto 0;color:var(--blue);font-weight:750;border:1px solid var(--line);border-radius:5px;padding:8px 18px;background:white}
 .news-more[hidden]{display:none}
+
+.finish-board{display:block;margin:10px 0;color:#22334d;font-size:15px;line-height:1.55}
+.finish-row{display:block;padding:9px 0;border-top:1px solid #dce3eb}
+.finish-label{display:block;color:#485972;font-size:14px;margin-bottom:3px}
+.finish-values{display:flex;flex-wrap:wrap;gap:4px 16px}
+.finish{display:inline-block}.finish strong{color:#173fa5;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.race .finish-row:has(.finish-label){display:grid;grid-template-columns:minmax(95px,28%) 1fr;gap:10px}}
