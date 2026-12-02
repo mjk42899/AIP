@@ -61,3 +61,25 @@ footer{border-top:2px solid var(--ink);margin-top:30px!important;padding:20px 0;
 .finish-pair{display:inline-block;white-space:nowrap}
 
 #sports-hero[hidden],#sports-panel[hidden],#news-panel[hidden]{display:none}
+
+#guide-panel[hidden]{display:none}
+.season-guide{margin:32px 0}
+.guide-edition{color:var(--blue);font:var(--display);font-size:1.45rem}
+.guide-sports{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.guide-sports button{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:white;font-weight:700}
+.guide-sports button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:white}
+.guide-content h3,.season-timeline h4{margin:0}
+.guide-intro,.season-timeline p{margin:4px 0 0;color:#465368}
+.season-timeline{list-style:none;margin:22px 0;padding:0}
+.season-timeline li{display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:12px;position:relative;margin-left:5px;padding:0 0 20px 18px;border-left:2px solid #dce3ef}
+.season-timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#869bbd}
+.season-timeline li:last-child{padding-bottom:0;border-color:transparent}
+.season-timeline .major::before{background:var(--blue)}
+.guide-period,.season-timeline .major h4{color:var(--blue);font-weight:750}
+.guide-sources{padding-top:14px;border-top:1px solid var(--line);gap:8px 18px}
+@media(max-width:600px){
+  .mast{height:auto;min-height:57px;flex-wrap:wrap;padding-block:8px}
+  .mast nav{width:100%;margin:0;justify-content:flex-start;gap:clamp(10px,4vw,24px)}
+  .mast nav button{white-space:nowrap;padding-block:6px;font-size:14px}
+  .season-timeline li{grid-template-columns:1fr;gap:2px}
+}
