@@ -17,7 +17,7 @@ small{font-size:.76em;font-weight:720;letter-spacing:.04em}
 article{border-top:3px solid;padding-top:.8em}
 ul{padding-left:1em;margin:.8em 0}li{margin:.48em 0}li::marker{color:#74816b}
 .flow{background:#1b201f;color:white;padding:1.1em 1.5em;align-items:center}
-.flow b{position:relative}.flow b:last-child{color:var(--lime)}.flow b+b:before{content:'→';position:absolute;right:105%;color:#abb5a7}
+.flow b{position:relative}.flow b:last-child{color:var(--lime)}
 .row{grid-template-columns:1fr 2fr 2fr;border-bottom:1px solid #c7cbc4;padding:.86em 0;align-items:center}
 .row:first-child{border-top:3px solid;background:#edf0e9;font-weight:770}
 .row>*{padding:0 .55em}
@@ -34,11 +34,17 @@ button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{backgrou
 .legend{display:flex;justify-content:flex-end;gap:2em;font-size:.84em}.legend b{padding:.4em .9em}
 dialog{border:0;background:#191c19;color:white;text-align:right;max-width:96vw}dialog::backdrop{background:#000c}dialog img{display:block;max-width:90vw;max-height:80vh}
 details{margin-top:1em;font-size:.9em}summary{cursor:pointer;font-weight:740}
-@media(max-width:780px){main{padding:24px 5vw}.cols,.demo,.flow{display:flex;flex-direction:column;align-items:stretch}.flow b+b:before{display:none}.row{grid-template-columns:1fr 1fr}.row>*:first-child{grid-column:1/-1;font-weight:800}.row:first-child>*:first-child{display:none}.tree{display:block}.selected{order:3}.branch{margin:16px 0 0 24px;gap:14px}.legend{margin-top:1em}footer{position:sticky;bottom:0;background:#171919;gap:4px;padding:0 2vw}select{max-width:34vw}.cover h1{font-size:14vw}}
+@media(max-width:780px){main{padding:24px 5vw}.cols,.demo,.flow{display:flex;flex-direction:column;align-items:stretch}.row{grid-template-columns:1fr 1fr}.row>*:first-child{grid-column:1/-1;font-weight:800}.row:first-child>*:first-child{display:none}.tree{display:block}.selected{order:3}.branch{margin:16px 0 0 24px;gap:14px}.legend{margin-top:1em}footer{position:sticky;bottom:0;background:#171919;gap:4px;padding:0 2vw}select{max-width:34vw}.cover h1{font-size:14vw}}
  
 .flow{display:flex;gap:0;padding:1.15em 1.2em;letter-spacing:0}
 .flow b{flex:1;text-align:center;padding:0 1.1em;line-height:1.4}
-.flow b+b:before{right:auto;left:0;top:50%;transform:translate(-50%,-50%);font:400 1.4em Arial;color:var(--lime)}
+.flow b+b:before,.p5 li:last-child:before,footer button:not(#full):before{
+ content:"";display:block;background:currentColor;width:1.65em;height:1.15em;
+ clip-path:polygon(0 37%,62% 37%,45% 10%,57% 0,100% 50%,57% 100%,45% 90%,62% 63%,0 63%)
+}
+.flow b+b:before{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);color:var(--lime)}
+footer button:not(#full){padding:12px;color:var(--lime);font-size:15px}
+footer #prev:before{transform:rotate(180deg)}
 .scope{display:flex;align-items:center;justify-content:center;gap:1.4em;background:#202522;color:white;padding:.9em;flex-wrap:wrap}
 .scope strong,.scope b{color:var(--lime)}
 .tree .branch:last-child .node{border-left:5px solid #95c10a}
@@ -49,7 +55,7 @@ details{margin-top:1em;font-size:.9em}summary{cursor:pointer;font-weight:740}
 .p4 .row>div:first-child{font-weight:750}
 .p4 .row:nth-child(2) div+div{font-size:1.12em;font-weight:720}
 .p5 li:last-child{list-style:none;position:relative;margin-top:1em}
-.p5 li:last-child:before{content:'→';position:absolute;right:calc(100% + .25em);font-weight:800}
+.p5 li:last-child:before{position:absolute;right:calc(100% + .28em);top:.36em;width:1em;height:.76em}
 .p11 article{display:flex;flex-direction:column}
 .p11 ul{display:grid;grid-template-rows:1fr 1.4fr;list-style:none;padding:0;margin:0;flex:1}
 .p11 h3{min-height:2.7em}
@@ -67,11 +73,11 @@ dialog .annotated{width:min(88vw,121vh)}
 .p14 header{display:none}.p14{background:#191e1b;text-align:center}
 .service{font-size:clamp(18px,4vw,90px);color:var(--lime);font-weight:760;text-underline-offset:.22em}
 @media(max-width:780px){
- .flow{gap:1.4em}.flow b{padding:0}.flow b+b:before{display:block;content:'↓';top:-.72em;left:50%;font-size:1em}
+ .flow{gap:2.6em}.flow b{padding:0}.flow b+b:before{top:-1.3em;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
  .p4 .row,.p12 .row{grid-template-columns:1fr 1fr}.p11 h3{min-height:0}.scope{gap:.65em}
 }
 </style>
-<main></main><footer><select aria-label="장표 선택"></select><span></span><button id="full">전체 화면</button><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></footer><dialog><button>닫기 ×</button><img alt="제품 화면 확대"></dialog>
+<main></main><footer><select aria-label="장표 선택"></select><span></span><button id="full">전체 화면</button><button id="prev" aria-label="이전"></button><button id="next" aria-label="다음"></button></footer><dialog><button>닫기 ×</button><img alt="제품 화면 확대"></dialog>
 <script>
 const names=['표지','문제 정의','가설 수립','프로덕트 개선','사용자 테스트','다음 단계','서비스 열기']
 const cols=rows=>'<div class="cols">'+rows.map(([tag,title,...items])=>'<article><small>'+tag+'</small><h3>'+title+'</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul></article>').join('')+'</div>'
