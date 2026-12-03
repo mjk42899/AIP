@@ -38,12 +38,12 @@ details{margin-top:1em;font-size:.9em}summary{cursor:pointer;font-weight:740}
  
 .flow{display:flex;gap:0;padding:1.15em 1.2em;letter-spacing:0}
 .flow b{flex:1;text-align:center;padding:0 1.1em;line-height:1.4}
-.flow b+b:before,.p5 li:last-child:before,footer button:not(#full):before{
+.flow b+b:before,.p5 li:last-child:before,footer :is(#prev,#next):before{
  content:"";display:block;background:currentColor;width:1.65em;height:1.15em;
  clip-path:polygon(0 37%,62% 37%,45% 10%,57% 0,100% 50%,57% 100%,45% 90%,62% 63%,0 63%)
 }
 .flow b+b:before{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);color:var(--lime)}
-footer button:not(#full){padding:12px;color:var(--lime);font-size:15px}
+footer :is(#prev,#next){padding:12px;color:var(--lime);font-size:15px}
 footer #prev:before{transform:rotate(180deg)}
 .scope{display:flex;align-items:center;justify-content:center;gap:1.4em;background:#202522;color:white;padding:.9em;flex-wrap:wrap}
 .scope strong,.scope b{color:var(--lime)}
@@ -76,8 +76,18 @@ dialog .annotated{width:min(88vw,121vh)}
  .flow{gap:2.6em}.flow b{padding:0}.flow b+b:before{top:-1.3em;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
  .p4 .row,.p12 .row{grid-template-columns:1fr 1fr}.p11 h3{min-height:0}.scope{gap:.65em}
 }
+@keyframes appear{from{opacity:0}to{opacity:1}}
+main>header,main>h2,main>section{animation:appear .32s ease-out}
+.cover h1,.service{display:inline-block;animation:appear .48s ease-out}
+.cover h3{animation:appear .4s .28s both}
+[data-step]{transition:opacity .32s ease-out,visibility 0s}
+.pending{opacity:0;visibility:hidden;pointer-events:none}
+#mode{font-size:14px;color:var(--lime)}
+@media(max-width:520px){footer select{max-width:23vw}footer #full,footer #mode{font-size:12px;padding:2px}footer :is(#prev,#next){padding:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.pending{visibility:visible;opacity:1}footer{display:none}}
 </style>
-<main></main><footer><select aria-label="장표 선택"></select><span></span><button id="full">전체 화면</button><button id="prev" aria-label="이전"></button><button id="next" aria-label="다음"></button></footer><dialog><button>닫기 ×</button><img alt="제품 화면 확대"></dialog>
+<main></main><footer><select aria-label="장표 선택"></select><span></span><button id="mode" aria-pressed="true">단계별</button><button id="full">전체 화면</button><button id="prev" aria-label="이전"></button><button id="next" aria-label="다음"></button></footer><dialog><button>닫기 ×</button><img alt="제품 화면 확대"></dialog>
 <script>
 const names=['표지','문제 정의','가설 수립','프로덕트 개선','사용자 테스트','다음 단계','서비스 열기']
 const cols=rows=>'<div class="cols">'+rows.map(([tag,title,...items])=>'<article><small>'+tag+'</small><h3>'+title+'</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul></article>').join('')+'</div>'
@@ -150,12 +160,71 @@ function draw(){
  const from=nodes[a],to=nodes[b],x=to.left-frame.left,y=to.top-frame.top+to.height/2
  const start=from.right-frame.left,mid=(start+x)/2
  const path=mobile?'M '+(x-13)+' '+(from.bottom-frame.top)+' V '+y+' H '+x:'M '+start+' '+(from.top-frame.top+from.height/2)+' H '+mid+' V '+y+' H '+x
- return '<path d="'+path+'" fill="none" stroke="#465049" stroke-width="2" stroke-linejoin="round"/>'
+ const stage=b<=3?1:b===6?3:2
+ return '<path data-step="'+stage+'" class="'+(staged&&stage>step?'pending':'')+'" d="'+path+'" fill="none" stroke="#465049" stroke-width="2" stroke-linejoin="round"/>'
  }).join('')
 }
+let step=0,limit=0,staged=true,backward=false
+const mode=document.querySelector('#mode')
+function prepare(){
+ limit=0
+ function group(...elements){
+  limit++
+  for(const el of elements)if(el)el.dataset.step=limit
+ }
+ const rows=main.querySelectorAll('.row')
+ const articles=main.querySelectorAll('article')
+ const boxes=main.querySelectorAll('.annotated i')
+ if(index===1){
+  const nodes=main.querySelectorAll('.node')
+  group(nodes[1],nodes[2],nodes[3])
+  group(nodes[4],nodes[5])
+  group(nodes[6],main.querySelector('.scope'))
+ }else if(rows.length){
+  for(let i=1;i<rows.length;i++)group(rows[i],i===rows.length-1?main.querySelector('details'):null)
+ }else if(main.querySelector('.demo')){
+  articles.forEach((article,i)=>group(article,boxes[i]))
+ }else if(index===10){
+  group(...main.querySelectorAll('li:first-child'))
+  group(...main.querySelectorAll('li:last-child'),main.querySelector(':scope > small'))
+ }else{
+  articles.forEach(article=>group(article))
+ }
+ const flow=main.querySelector('.flow')
+ if(flow)group(flow)
+ step=backward?limit:0
+ backward=false
+ update()
+}
+function update(){
+ for(const el of main.querySelectorAll('[data-step]')){
+  const hidden=staged&&Number(el.dataset.step)>step
+  el.classList.toggle('pending',hidden)
+  el.toggleAttribute('inert',hidden)
+ }
+ mode.textContent=staged?'단계별':'전체 보기'
+ mode.setAttribute('aria-pressed',String(staged))
+ mode.title=staged?'모든 내용 한 번에 표시':'단계별로 표시'
+ document.querySelector('footer span').textContent=(index+1)+' / '+slides.length+(staged&&limit?' · '+step+'/'+limit:'')
+}
+function advance(direction){
+ const target=step+direction
+ if(staged&&target>=0&&target<=limit){
+  step=target
+  update()
+  const item=main.querySelector('[data-step="'+step+'"]:not(path)')
+  if(!item)scrollTo(0,0)
+  else if(item.getBoundingClientRect().bottom>innerHeight-54||item.getBoundingClientRect().top<0)item.scrollIntoView({block:'center'})
+  return
+ }
+ if(index+direction<0||index+direction>=slides.length)return
+ backward=direction<0
+ go(index+direction)
+}
+mode.onclick=()=>{staged=!staged;update();mode.blur()}
 function go(i){location.hash=Math.max(0,Math.min(slides.length-1,i))+1}
 menu.innerHTML=slides.map(([c],i)=>'<option value="'+i+'">'+(i+1)+'　'+names[c]+'</option>').join('')
-menu.onchange=()=>go(+menu.value)
+menu.onchange=()=>{go(+menu.value);menu.blur()}
 function render(){
  index=Math.min(slides.length-1,Math.max(0,parseInt(location.hash.slice(1))-1||0))
  const [c,title,body,end]=slides[index]
@@ -181,15 +250,24 @@ function render(){
  document.querySelector('footer span').textContent=(index+1)+' / '+slides.length
  document.body.style.setProperty('--n',100*(index+1)/slides.length+'%')
  prev.disabled=!index;next.disabled=index===slides.length-1
- scrollTo(0,0);draw()
+ scrollTo(0,0);prepare();draw()
 }
 new ResizeObserver(draw).observe(main)
 document.fonts.ready.then(draw)
-prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1)
+prev.onclick=()=>advance(-1);next.onclick=()=>advance(1)
 full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 main.onclick=e=>{if(e.target.tagName==='IMG'){dialog.querySelector(':scope > :last-child').replaceWith((e.target.closest('.annotated')||e.target).cloneNode(true));dialog.showModal()}}
+main.addEventListener('click',e=>{
+ if(!e.target.closest('a,img,details,button')&&!getSelection().toString())advance(1)
+})
 dialog.onclick=()=>dialog.close()
-onkeydown=e=>{if(dialog.open||e.target===menu)return;if(e.key==='Enter'&&e.target.tagName==='IMG')e.target.click();if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)}
+onkeydown=e=>{
+ if(dialog.open||e.target===menu||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Enter'&&e.target.tagName==='IMG')e.target.click()
+ if(e.code==='Space'&&e.target.closest('summary,a'))return
+ const direction=['ArrowRight','PageDown',' '].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0
+ if(direction){e.preventDefault();if(!e.repeat)advance(direction)}
+}
 onhashchange=render;render()
 </script></html>
 <!--Copyright 2024 The Wanted Sans Project Authors (https://github.com/wanteddev/wanted-sans)
